@@ -1,0 +1,55 @@
+services:
+  n8n:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    container_name: accountai-n8n
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    env_file:
+      - .env
+    environment:
+      N8N_PORT: "5678"
+      N8N_HOST: "${N8N_HOST:-localhost}"
+      N8N_PROTOCOL: "${N8N_PROTOCOL:-http}"
+      N8N_PROXY_HOPS: "${N8N_PROXY_HOPS:-1}"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      GENERIC_TIMEZONE: "${BOOKING_TIMEZONE:-Africa/Cairo}"
+      TZ: "${BOOKING_TIMEZONE:-Africa/Cairo}"
+      AUTO_IMPORT_WORKFLOWS: "${AUTO_IMPORT_WORKFLOWS:-true}"
+      FORCE_REIMPORT_WORKFLOWS: "${FORCE_REIMPORT_WORKFLOWS:-false}"
+      CALENDAR_ID: "${CALENDAR_ID:-primary}"
+      BOOKING_TIMEZONE: "${BOOKING_TIMEZONE:-Africa/Cairo}"
+      HUNTER_ENABLED: "${HUNTER_ENABLED:-false}"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:5678/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: accountai-caddy
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on:
+      n8n:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: "${DOMAIN:-n8n.example.com}"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  n8n_data:
+  caddy_data:
+  caddy_config:

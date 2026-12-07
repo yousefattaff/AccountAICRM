@@ -1,0 +1,58 @@
+services:
+  - type: web
+    name: accountai-crm-n8n
+    runtime: docker
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: N8N_PORT
+        value: "5678"
+      - key: N8N_PROTOCOL
+        value: https
+      - key: N8N_PROXY_HOPS
+        value: "1"
+      - key: N8N_BLOCK_ENV_ACCESS_IN_NODE
+        value: "false"
+      - key: N8N_ENCRYPTION_KEY
+        generateValue: true
+      - key: WEBHOOK_URL
+        sync: false
+      - key: N8N_HOST
+        sync: false
+      - key: DB_TYPE
+        value: postgresdb
+      - key: DB_POSTGRESDB_SCHEMA
+        value: n8n
+      - key: DB_POSTGRESDB_PORT
+        value: "5432"
+      - key: DB_POSTGRESDB_SSL_ENABLED
+        value: "true"
+      - key: DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED
+        value: "false"
+      - key: DB_POSTGRESDB_HOST
+        sync: false
+      - key: DB_POSTGRESDB_DATABASE
+        sync: false
+      - key: DB_POSTGRESDB_USER
+        sync: false
+      - key: DB_POSTGRESDB_PASSWORD
+        sync: false
+      - key: AUTO_IMPORT_WORKFLOWS
+        value: "true"
+      - key: SUPABASE_URL
+        sync: false
+      - key: ICP_FOLDER_ID
+        sync: false
+      - key: PUSHOVER_USER_KEY
+        sync: false
+      - key: FIRECRAWL_MCP_URL
+        sync: false
+      - key: HUNTER_ENABLED
+        value: "false"
+      - key: CALENDAR_ID
+        value: primary
+      - key: BOOKING_TIMEZONE
+        value: Africa/Cairo
+      - key: GENERIC_TIMEZONE
+        value: Africa/Cairo

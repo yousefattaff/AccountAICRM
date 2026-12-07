@@ -1,0 +1,8 @@
+{$DOMAIN} {
+    encode gzip
+
+    reverse_proxy n8n:5678 {
+        # Disable response buffering so SSE / Streamable HTTP MCP endpoints (/mcp/*) stream cleanly
+        flush_interval -1
+    }
+}
