@@ -62,6 +62,9 @@ async function run(){
  const version=(await q('SELECT version()'))[0].version;
  await db.close();
  const report={checked_at:new Date().toISOString(),result:'PASS',engine:version,checks,scope:'Unmodified SQL in PGlite PostgreSQL with pgvector and simulated Supabase roles; no hosted Supabase/PostgREST network calls.'};
- fs.mkdirSync(path.join(root,'validation'),{recursive:true});fs.writeFileSync(path.join(root,'validation/database-validation.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
+ if(!process.argv.includes('--no-write')){
+  fs.mkdirSync(path.join(root,'validation'),{recursive:true});fs.writeFileSync(path.join(root,'validation/database-validation.json'),JSON.stringify(report,null,2)+'\n');
+ }
+ console.log(JSON.stringify(report,null,2));
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});

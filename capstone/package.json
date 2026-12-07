@@ -4,13 +4,16 @@
   "private": true,
   "description": "Local verification tools for the AccountAI n8n workflows",
   "scripts": {
-    "test": "npm run test:workflows && npm run test:outbound && npm run test:database",
+    "test": "npm run test:workflows && npm run test:outbound && npm run test:database && npm run test:deploy",
+    "test:ci": "node scripts/validate-workflows.cjs --no-write && node tests/outbound-behavior.cjs && node scripts/test-database.cjs --no-write && node tests/deploy-check.cjs",
     "test:workflows": "node scripts/validate-workflows.cjs",
     "test:outbound": "node tests/outbound-behavior.cjs",
-    "test:database": "node scripts/test-database.cjs"
+    "test:database": "node scripts/test-database.cjs",
+    "test:deploy": "node tests/deploy-check.cjs",
+    "check:deploy": "node scripts/deploy-check.cjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.5.11",
-    "@electric-sql/pglite-pgvector": "0.0.4"
+    "@electric-sql/pglite-pgvector": "0.0.12"
   }
 }

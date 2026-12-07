@@ -135,7 +135,10 @@ const manager=workflows.find(({w})=>w.id==='capstone01')?.w;
 if(manager?.nodes.filter(n=>n.type.endsWith('.toolWorkflow')).length!==6) errors.push('Manager requires exactly six workflow tools');
 report.result=errors.length?'FAIL':'PASS';
 report.scope='Offline syntax, graph, sub-workflow interfaces, Code/expression syntax, and installed n8n parameter schemas. Does not authenticate services or execute LLM calls.';
-fs.mkdirSync(path.join(root,'validation'),{recursive:true});
-fs.writeFileSync(path.join(root,'validation/workflow-validation.json'),JSON.stringify(report,null,2)+'\n');
+const noWrite = process.argv.includes('--no-write');
+if (!noWrite) {
+  fs.mkdirSync(path.join(root,'validation'),{recursive:true});
+  fs.writeFileSync(path.join(root,'validation/workflow-validation.json'),JSON.stringify(report,null,2)+'\n');
+}
 console.log(JSON.stringify(report,null,2));
 process.exitCode=errors.length?1:0;

@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main, portfolio-polish]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: capstone/package-lock.json
+
+      - name: Install capstone validation dependencies
+        run: npm ci --prefix capstone
+
+      - name: Run workflow, outbound security, PGlite pgvector DB, and deploy tests
+        run: npm run test:ci --prefix capstone
+
+      - name: Verify deployment assets
+        run: node capstone/scripts/deploy-check.cjs
