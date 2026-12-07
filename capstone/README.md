@@ -97,7 +97,7 @@ The exports target **n8n 2.44.6**, whose installed node definitions were inspect
 From the workspace root, import into the intended n8n instance's data directory/project:
 
 ```powershell
-n8n import:workflow --separate --input="D:\Dev\N8N\capstone\workflows"
+n8n import:workflow --separate --input="./capstone/workflows"
 ```
 
 The CLI imports the embedded IDs `capstone01` through `capstone11`. Import into a clean project or check for those IDs first; re-importing the same IDs updates the corresponding workflows. For installations using multiple projects, supply the target project option supported by your n8n CLI. Ensure the CLI and running editor use the same database and `N8N_USER_FOLDER` configuration.

@@ -1,11 +1,13 @@
 # Environment & secrets
 .env
 .env.*
+!.env.example
 *.local
 secrets.json
 
 # Dependencies
 node_modules/
+capstone/node_modules/
 __pycache__/
 *.pyc
 
